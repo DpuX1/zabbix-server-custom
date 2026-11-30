@@ -3,10 +3,10 @@ services:
     image: mysql:8.0
     container_name: zabbix-mysql
     environment:
-      - MYSQL_DATABASE=zabbix
-      - MYSQL_USER=zabbix
-      - MYSQL_PASSWORD=zabbix_pass
-      - MYSQL_ROOT_PASSWORD=root_pass
+      - MYSQL_DATABASE: ${MYSQL_DATABASE}
+      - MYSQL_USER: ${MYSQL_USER}
+      - MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      - MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_bin
@@ -28,9 +28,9 @@ services:
     image: zabbix/zabbix-agent2:ubuntu-7.0-latest
     container_name: zabbix-agent-mysql
     environment:
-      - ZBX_HOSTNAME=mysql-agent
-      - ZBX_SERVER_HOST=172.19.0.20
-      - ZBX_SERVER_PORT=10051
+      - ZBX_HOSTNAME: ${ZBX_HOSTNAME_AGENT}
+      - ZBX_SERVER_HOST: ${ZBX_SERVER_HOST_IP}
+      - ZBX_SERVER_PORT: ${ZBX_SERVER_PORT}
       - ZBX_PLUGINS_MYSQL_DSN=tcp(mysql:3306)/zabbix?user=zabbix&password=zabbix_pass
     ports:
       - "10053:10050"
@@ -46,10 +46,10 @@ services:
     image: dpux1/zabbix-server-custom:7.0 
     container_name: zabbix-server
     environment:
-      - DB_SERVER_HOST=mysql
-      - MYSQL_DATABASE=zabbix
-      - MYSQL_USER=zabbix
-      - MYSQL_PASSWORD=zabbix_pass
+      - DB_SERVER_HOST: ${DB_SERVER_HOST}
+      - MYSQL_DATABASE: ${MYSQL_DATABASE}
+      - MYSQL_USER: ${MYSQL_USER}
+      - MYSQL_PASSWORD: ${MYSQL_PASSWORD}
       - ZBX_ALLOWUNSUPPORTEDDBVERSIONS=1
     ports:
       - "10051:10051"
@@ -65,12 +65,12 @@ services:
     image: zabbix/zabbix-web-nginx-mysql:ubuntu-7.0-latest
     container_name: zabbix-web
     environment:
-      - ZBX_SERVER_HOST=zabbix-server
-      - ZBX_SERVER_PORT=10051
-      - DB_SERVER_HOST=mysql
-      - MYSQL_DATABASE=zabbix
-      - MYSQL_USER=zabbix
-      - MYSQL_PASSWORD=zabbix_pass
+      - ZBX_SERVER_HOST: ${ZBX_SERVER_HOST}
+      - ZBX_SERVER_PORT: ${ZBX_SERVER_PORT}
+      - DB_SERVER_HOST: ${DB_SERVER_HOST}
+      - MYSQL_DATABASE: ${MYSQL_DATABASE}
+      - MYSQL_USER: ${MYSQL_USER}
+      - MYSQL_PASSWORD: ${MYSQL_PASSWORD}
       - PHP_TZ=Europe/Moscow
     ports:
       - "80:8080"
@@ -85,9 +85,9 @@ services:
     image: zabbix/zabbix-agent2:ubuntu-7.0-latest
     container_name: zabbix-agent
     environment:
-      - ZBX_HOSTNAME=zabbix-docker
-      - ZBX_SERVER_HOST=172.19.0.20
-      - ZBX_SERVER_PORT=10051
+      - ZBX_HOSTNAME: ${ZBX_HOSTNAME}
+      - ZBX_SERVER_HOST: ${ZBX_SERVER_HOST_IP}
+      - ZBX_SERVER_PORT: ${ZBX_SERVER_PORT}
     privileged: true
     volumes:
       - /:/rootfs:ro
